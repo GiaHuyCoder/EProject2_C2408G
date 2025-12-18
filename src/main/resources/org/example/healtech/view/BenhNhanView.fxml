@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.RowConstraints?>
+
+<VBox spacing="20" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.example.healtech.controller.BenhNhanController">
+    <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+
+    <Label text="QUẢN LÝ BỆNH NHÂN" style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+
+    <!-- Search Section -->
+    <HBox spacing="10">
+        <TextField fx:id="txtTimKiem" promptText="Nhập mã, tên hoặc SĐT để tìm kiếm..." HBox.hgrow="ALWAYS"/>
+        <Button text="Tìm kiếm" fx:id="btnTimKiem" onAction="#handleTimKiem" style="-fx-background-color: #2196F3; -fx-text-fill: white;"/>
+        <Button text="🔄 Tải lại" fx:id="btnTaiLai" onAction="#handleTaiLai"/>
+    </HBox>
+
+    <!-- Table View -->
+    <TableView fx:id="tableBenhNhan" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn text="Mã BN" prefWidth="60" fx:id="colMaBN"/>
+            <TableColumn text="Họ tên" prefWidth="150" fx:id="colHoTen"/>
+            <TableColumn text="Ngày sinh" prefWidth="100" fx:id="colNgaySinh"/>
+            <TableColumn text="Giới tính" prefWidth="80" fx:id="colGioiTinh"/>
+            <TableColumn text="SĐT" prefWidth="100" fx:id="colSoDienThoai"/>
+            <TableColumn text="Địa chỉ" prefWidth="200" fx:id="colDiaChi"/>
+            <TableColumn text="Tiền sử" prefWidth="200" fx:id="colTienSuBenh"/>
+            <TableColumn text="Ngày tạo" prefWidth="100" fx:id="colNgayTao"/>
+        </columns>
+    </TableView>
+
+    <Label text="THÔNG TIN CHI TIẾT" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+    <!-- Form Section - ĐÃ SỬA LỖI -->
+    <GridPane hgap="10" vgap="10">
+        <columnConstraints>
+            <ColumnConstraints>
+                <percentWidth>20.0</percentWidth>
+            </ColumnConstraints>
+            <ColumnConstraints>
+                <percentWidth>30.0</percentWidth>
+            </ColumnConstraints>
+            <ColumnConstraints>
+                <percentWidth>20.0</percentWidth>
+            </ColumnConstraints>
+            <ColumnConstraints>
+                <percentWidth>30.0</percentWidth>
+            </ColumnConstraints>
+        </columnConstraints>
+
+        <rowConstraints>
+            <RowConstraints>
+                <prefHeight>35.0</prefHeight>
+            </RowConstraints>
+            <RowConstraints>
+                <prefHeight>35.0</prefHeight>
+            </RowConstraints>
+            <RowConstraints>
+                <prefHeight>35.0</prefHeight>
+            </RowConstraints>
+            <RowConstraints>
+                <prefHeight>100.0</prefHeight>
+            </RowConstraints>
+        </rowConstraints>
+
+        <!-- Row 1 -->
+        <Label text="Họ tên *" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <TextField fx:id="txtHoTen" GridPane.columnIndex="1" GridPane.rowIndex="0" GridPane.columnSpan="3"/>
+
+        <!-- Row 2 -->
+        <Label text="Ngày sinh *" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+        <DatePicker fx:id="dateNgaySinh" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+        <Label text="Giới tính *" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+        <ComboBox fx:id="cbGioiTinh" GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+
+        <!-- Row 3 -->
+        <Label text="Địa chỉ *" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+        <TextField fx:id="txtDiaChi" GridPane.columnIndex="1" GridPane.rowIndex="2" GridPane.columnSpan="3"/>
+
+        <!-- Row 4 -->
+        <Label text="Số điện thoại *" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+        <TextField fx:id="txtSoDienThoai" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+        <Label text="Tiền sử bệnh" GridPane.columnIndex="2" GridPane.rowIndex="3"/>
+        <TextArea fx:id="txtTienSuBenh" GridPane.columnIndex="3" GridPane.rowIndex="3"/>
+    </GridPane>
+
+    <!-- Button Section -->
+    <HBox spacing="10" alignment="CENTER">
+        <Button text="Thêm" fx:id="btnThem" onAction="#handleThem" style="-fx-background-color: #4CAF50; -fx-text-fill: white;"/>
+        <Button text="Cập nhật" fx:id="btnCapNhat" onAction="#handleCapNhat" style="-fx-background-color: #2196F3; -fx-text-fill: white;"/>
+        <Button text="Xóa" fx:id="btnXoa" onAction="#handleXoa" style="-fx-background-color: #f44336; -fx-text-fill: white;"/>
+        <Button text="Làm mới" onAction="#clearForm"/>
+    </HBox>
+</VBox>
